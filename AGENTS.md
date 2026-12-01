@@ -18,7 +18,3 @@ These rules always apply, even without the shared instructions:
 ### Purpose
 
 The `fup` formula installs packages from URLs. It has one state, `fup`. The state reads a dictionary of package names and URLs and installs each one with `pkg.installed` and `sources`. It reads the dictionary from the `urly-packages:lookup:pkgs` grain, and falls back to the pillar of the same name. If neither is set, it installs nothing. The test workflow runs the state with Linux `os_version` 8 and 9.
-
-### Formula-specific files
-
-- `tests/docker/centos6/Dockerfile` and `tests/docker/centos7/Dockerfile`: CentOS 6 and 7 images. `.github/workflows/test.yml` does not use them.
