@@ -1,13 +1,8 @@
 #
-# Salt state for downloading and installing a yum repository-
-# definition RPM from a specified URL
+# Salt state for downloading and installing packages from
+# specified URLs
 #
 #################################################################
-{%- from tpldir ~ '/map.jinja' import join_domain with context %}
-
-{#- Set location for helper-files #}
-{%- set files = tpldir ~ '/files' %}
-
 {#- fetch our packages/urls as a dict #}
 {%- set package_dict = salt.grains.get(
     'urly-packages:lookup:pkgs',

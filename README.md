@@ -24,11 +24,11 @@ There is one configuration option:
 
 *   `pkgs`
 
-The `pkgs` option is a dictionary-structure read from a salt grain (or pillar item of the same name) under the `urly-packages:lookup` key-hierarchy. The keys/values in this dictionary are the name of an package to be installed (e.g., `epel-release`) and the URL to that package (e.g., `https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm`). Package names are names the operating-system's package-managemet system will register the installed software package under.
+The `pkgs` option is a dictionary-structure read from a salt grain (or pillar item of the same name) under the `urly-packages:lookup` key-hierarchy. The keys/values in this dictionary are the name of a package to be installed (e.g., `epel-release`) and the URL to that package (e.g., `https://dl.fedoraproject.org/pub/epel/7/x86_64/Packages/e/epel-release-7-11.noarch.rpm`). Package names are names the operating-system's package-management system will register the installed software package under.
 
 
 The logic flow is as follows:
 
-1.  If the `pkgs` grain has a non-null value, attempt to use the grain value(s) to install yum repository-definition RPMs
-2.  Otherwise, if the `pkgs` pillar-item has a non-null value, attempt to use the pillar value(s) install yum repository-definition RPMs
+1.  If the `pkgs` grain has a non-null value, attempt to use the grain value(s) to install packages
+2.  Otherwise, if the `pkgs` pillar-item has a non-null value, attempt to use the pillar value(s) to install packages
 3.  If neither of those conditions are met, do nothing and perform a clean, silent exit (i.e., "exit `0`").
